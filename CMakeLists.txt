@@ -43,3 +43,11 @@ set(SOURCE
         )
 
 add_library(kraken_static STATIC ${SOURCE})
+
+option(KRAKEN_BUILD_TESTS "Build the kraken_static regression tests" OFF)
+if(KRAKEN_BUILD_TESTS)
+    enable_testing()
+    add_executable(kraken_decompress_test tests/decompress_test.cpp)
+    target_link_libraries(kraken_decompress_test kraken_static)
+    add_test(NAME decompress_test COMMAND kraken_decompress_test)
+endif()
